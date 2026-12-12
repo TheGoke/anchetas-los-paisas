@@ -43,15 +43,17 @@ img{display:block;max-width:100%}.pr{white-space:nowrap;font-variant-numeric:tab
 .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
 .top img{height:42px;width:auto}
 .top nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:14.5px}.top nav a{color:#FFE1B3;text-decoration:none}.top nav a:hover{color:#fff}
-.mi{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--na);color:var(--vi);border:0;border-radius:999px;height:40px;padding:0 14px;font-weight:800;font-size:14px}
+.mi{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--na);color:var(--vi);border:0;border-radius:999px;height:40px;padding:0 14px;font-weight:800;font-size:14px}
 .mi b{background:var(--vi);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12.5px}
 .mi.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.15)}}
-@media(max-width:899px){.top nav{display:none}}@media(min-width:900px){.mi{display:none}}
+.va{margin-left:auto;display:flex;align-items:center;height:40px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;white-space:nowrap}
+.va+.mi{margin-left:8px}
+@media(max-width:899px){.top nav{display:none}}@media(min-width:900px){.mi,.va{display:none}}@media(max-width:380px){.top img{height:34px}.va,.mi{padding:0 10px;font-size:12.5px}.top .wrap{gap:8px}}
 </style>
 <header class="top"><div class="wrap">
   <a href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="Distribuidora Los Paisas" width="500" height="274"></a>
   <nav><a href="#mas-pedidas">Más pedidas</a><a href="#armar">Arma la tuya</a><a href="#seleccion">Selección de anchetas</a><a href="#local">El local</a></nav>
-  <button class="mi" id="miTop" aria-label="Ver mi ancheta">Mi ancheta <b id="miN">0</b></button>
+  <a class="va" href="#seleccion">Ver anchetas</a><button class="mi" id="miTop" aria-label="Ver mi ancheta">Mi ancheta <b id="miN">0</b></button>
 </div></header>
 
 <style>
@@ -115,13 +117,31 @@ img{display:block;max-width:100%}.pr{white-space:nowrap;font-variant-numeric:tab
 .mos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;overflow:hidden;padding:10px;background:repeating-linear-gradient(135deg,#FFF9EE 0 14px,#FFF2DC 14px 28px)}
 .mos img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
 .mos.n3 img:first-child{grid-row:span 2}
-@media(min-width:900px){.dest{padding:64px 0}.tops{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
+.car{margin-top:28px}
+.car-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.car-cab h3{font-size:28px;color:var(--vi)}.car-cab a{font-weight:800;color:var(--ro);font-size:15px}
+.car-sub{margin:4px 0 0;color:var(--su);font-size:14px;font-weight:600}
+.car-fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px calc(max(4.5vw,16px)*-1) 0;padding:4px max(4.5vw,16px) 12px;scrollbar-width:none}.car-fila::-webkit-scrollbar{display:none}
+.cc{flex:0 0 72%;max-width:260px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--li);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 26px -22px rgba(92,11,17,.7)}
+.cc .fo{position:relative;aspect-ratio:4/3;background:var(--cr);overflow:hidden}.cc .fo>img{width:100%;height:100%;object-fit:cover}
+.cc .cu{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cc h4{margin:0;font:800 16px/1.2 'Inter',sans-serif;color:var(--vi)}
+.cc .pz{font-family:var(--t);font-size:26px;line-height:1;color:var(--ro)}.cc .pz small{font:700 11px 'Inter';color:var(--su);margin-left:5px}
+.cc .lic{font-size:11.5px;font-weight:700;color:var(--su)}
+.cc .it3{margin:0 0 4px;font-size:12.5px;line-height:1.35;color:var(--su);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cc .btn{min-height:42px;font-size:14px;margin-top:auto}
+@media(min-width:900px){.dest{padding:64px 0}.tops{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.car{display:none}}
 </style>
 <section class="dest" id="mas-pedidas"><div class="wrap">
   <span class="kick rv">Las favoritas de la casa</span>
   <h2 class="rv" style="margin-top:12px">Las más pedidas</h2>
   <p class="sub rv">Nuestras dos anchetas de siempre, listas para regalar. Pídelas así o cámbiales lo que quieras.</p>
   <div class="tops" id="tops"></div>
+  <div class="car">
+    <div class="car-cab"><h3>Más anchetas listas</h3><a href="#seleccion">Ver todas</a></div>
+    <p class="car-sub">Desliza para ver más opciones <span aria-hidden="true">→</span></p>
+    <div class="car-fila" id="carFila"></div>
+  </div>
 </div></section>
 
 <style>
@@ -412,6 +432,7 @@ $('#tops').innerHTML=COMBOS.filter(c=>c.top).map((c,i)=>`<article class="tc rv" 
   <div class="prc"><strong>${money(c.precio)}</strong><span>Precio aproximado · ${c.items.length} productos · ${c.emp.toLowerCase()}</span></div>
   <ul class="lleva2">${c.items.map(k=>`<li><img src="${B[k].img}" alt="" loading="lazy">${esc(B[k].n)}</li>`).join('')}</ul>
   <div class="acc"><button class="btn b-ro" data-combo="${c.id}" data-modo="1">La quiero así</button><button class="btn b-li" data-combo="${c.id}" data-modo="2">Personalizarla</button></div></div></article>`).join('');
+$('#carFila').innerHTML=COMBOS.filter(c=>!c.top).map(c=>`<article class="cc"><div class="fo">${foto(c)}</div><div class="cu"><h4>${esc(c.n)}</h4><span class="lic">${c.items.length} productos · ${c.lic?'con licor':'sin licor'}</span><div class="pz">${money(c.precio)}<small>aprox.</small></div><p class="it3">${c.items.map(k=>esc(B[k].n)).join(' · ')}</p><button class="btn b-ro" data-combo="${c.id}" data-modo="1">La quiero así</button></div></article>`).join('');
 $('#fil').innerHTML=FILTROS.map(([k,v])=>`<button class="tab" data-fil="${k}" aria-pressed="${k===filtro}">${v}</button>`).join('');
 function renderSel(){
   const ok=c=>filtro==='todas'||(filtro==='h35'&&c.precio<=35000)||(filtro==='m60'&&c.precio>35000&&c.precio<=60000)||(filtro==='mas'&&c.precio>60000)||(filtro==='sin'&&!c.lic)||(filtro==='con'&&c.lic);
