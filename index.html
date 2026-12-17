@@ -326,6 +326,22 @@ img{display:block;max-width:100%}.pr{white-space:nowrap;font-variant-numeric:tab
 .pie-pag{background:var(--vi);color:#FFE1B3;text-align:center;padding:26px 16px calc(100px + env(safe-area-inset-bottom));font-size:14px}
 .pie-pag strong{display:block;font-family:var(--t);font-weight:400;font-size:24px;color:#fff}
 @media(min-width:900px){.loc{padding-bottom:60px}.loc .wrap{grid-template-columns:1fr 1fr;align-items:center;gap:44px}.pie-pag{padding-bottom:26px}}
+#local{padding-bottom:28px}
+.hecha{padding:12px 0 56px}
+.hecha .caja{background:var(--vi);color:#FFE1B3;border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;gap:18px;align-items:center;position:relative;overflow:hidden}
+.hecha .caja::after{content:"";position:absolute;width:300px;height:300px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(243,154,30,.35),transparent 65%);pointer-events:none}
+.hecha .eti{display:inline-block;justify-self:start;font-weight:700;font-size:13px;color:var(--na2);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px}
+.hecha h2{font-family:var(--t);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.05;color:#fff;margin:0}
+.hecha p{margin:0;font-size:16px;line-height:1.55;max-width:560px}
+.hecha .acc2{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.hecha .acc2 .btn{flex:1 1 210px;min-height:52px;gap:10px;font-size:16px}
+.hecha .b-pf{background:#FFE1B3;color:var(--vi);border:2px solid #FFE1B3}
+.hecha .b-pf:hover{background:#fff;border-color:#fff}
+.hecha .b-sg{background:transparent;color:#fff;border:2px solid #FFE1B3}
+.hecha .b-sg:hover{background:rgba(255,225,179,.14)}
+.hecha .acc2 svg{flex:none}
+.hecha .nota{flex-basis:100%;font-size:12.5px;color:rgba(255,225,179,.75);margin:0;position:relative;z-index:1}
+@media(min-width:900px){.hecha .caja{grid-template-columns:1.25fr 1fr}.hecha .acc2{flex-direction:column}.hecha .acc2 .btn{flex:none;width:100%}}
 </style>
 <section class="loc" id="local"><div class="wrap">
   <div class="foto rv"><img src="img/local.webp" alt="Interior de Distribuidora Los Paisas con estantes de licores" loading="lazy" width="675" height="900"></div>
@@ -337,6 +353,20 @@ img{display:block;max-width:100%}.pr{white-space:nowrap;font-variant-numeric:tab
       <div><dt>Horario</dt><dd>Lunes a jueves: 8:00 a.m. a 10:30 p.m.<br>Viernes, domingos y festivos: 8:00 a.m. a 11:30 p.m.<br>Sábados: 8:00 a.m. a 2:00 a.m.</dd></div>
     </dl>
     <div class="acc"><a class="btn b-ro" href="https://www.google.com/maps/search/?api=1&query=Distribuidora+Los+Paisas+Carrera+15+8-34+Caicedonia+Valle" target="_blank" rel="noopener">Cómo llegar</a><a class="btn b-li" href="https://www.facebook.com/profile.php?id=61576293144981" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</div></section>
+<section class="hecha" aria-label="Quién hizo esta página"><div class="wrap">
+  <div class="caja rv">
+    <div style="display:grid;gap:12px;position:relative;z-index:1">
+      <span class="eti">¿Tienes un negocio?</span>
+      <h2>¿Te gustó esta página? Puedo hacer una para tu negocio</h2>
+      <p>Esta página la hizo Santiago Giraldo, de aquí de Caicedonia. Hago páginas con catálogo, menú o servicios para que tus clientes vean lo que vendes y te escriban directo a tu WhatsApp.</p>
+    </div>
+    <div class="acc2">
+      <a class="btn b-pf" href="https://santiagogiraldo.pages.dev/?ref=anchetas" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Ver mi portafolio</a>
+      <a class="btn b-sg" href="https://wa.me/573235581173?text=Hola%20Santiago%2C%20vi%20la%20p%C3%A1gina%20de%20anchetas%20de%20Los%20Paisas%20y%20me%20gustar%C3%ADa%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Escríbele a Santiago</a>
+      <p class="nota">Este contacto es de Santiago, no del local. Para pedir anchetas usa el botón verde de WhatsApp.</p>
+    </div>
   </div>
 </div></section>
 <footer class="pie-pag"><strong>Distribuidora Los Paisas</strong>Rancho · Licores · Dulcería — Caicedonia, Valle del Cauca</footer>
